@@ -1,0 +1,32 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	mbox-consumer {
+		compatible = "vnd,mbox-consumer";
+		mboxes = <&mbox1_b 0>, <&mbox1_b 1>;
+		mbox-names = "tx", "rx";
+	};
+
+};
+	&pinctrl {
+	pinmux_flexcan3: pinmux_flexcan3 {
+		group0 {
+			pinmux = <&iomuxc_aon_gpio_aon_02_flexcan3_tx>,
+				 <&iomuxc_aon_gpio_aon_03_flexcan3_rx>;
+			slew-rate = "fast";
+			drive-strength = "normal";
+			input-enable;
+		};
+	};
+	};
+
+&flexcan3 {
+	status = "okay";
+	pinctrl-0 = <&pinmux_flexcan3>;
+	pinctrl-names = "default";
+};
+	
